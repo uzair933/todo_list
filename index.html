@@ -1,49 +1,36 @@
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Simple To-Do App</title>
-    <!-- <link rel="stylesheet" href="style.css" /> -->
+    <title>Advanced To‑Do App</title>
     <style>
         body {
-            background: #f0f0f0;
             font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
         }
 
-        .container {
-            width: 350px;
-            margin: 50px auto;
+        .app {
+            background: #fff;
+            width: 420px;
             padding: 20px;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 0 10px #ccc;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
         }
 
-        h1 {
+        h2 {
             text-align: center;
         }
 
-        .inputBox {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .inputBox input {
-            flex: 1;
+        input,
+        select,
+        button {
+            width: 100%;
             padding: 10px;
-            border: 1px solid #aaa;
-            border-radius: 4px;
-        }
-
-        .inputBox button {
-            padding: 10px 15px;
-            background: #007bff;
-            color: white;
-            border: none;
-            cursor: pointer;
-            border-radius: 4px;
+            margin: 6px 0;
         }
 
         ul {
@@ -52,39 +39,55 @@
         }
 
         li {
-            background: #fafafa;
-            margin-bottom: 10px;
+            background: #eef2f5;
             padding: 10px;
+            margin: 6px 0;
+            border-radius: 8px;
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            border: 1px solid #ddd;
-            border-radius: 4px;
+            align-items: center;
+            cursor: grab;
         }
 
-        .done {
+        li.completed {
             text-decoration: line-through;
-            color: gray;
+            opacity: 0.6;
+        }
+
+        .actions button {
+            width: auto;
+            margin-left: 5px;
         }
     </style>
 </head>
 
-
 <body>
 
-    <div class="container">
-        <h1>To-Do App</h1>
+    <div class="app">
+        <h2>📝 To‑Do App (Advanced)</h2>
 
-        <div class="inputBox">
-            <input id="taskInput" placeholder="Add a task..." />
-            <button id="add">Add</button>
-        </div>
+        <input id="taskInput" placeholder="Enter task" />
+
+        <select id="category">
+            <option value="General">General</option>
+            <option value="Study">Study</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+        </select>
+
+        <button id="add">Add Task</button>
+
+        <select id="filter">
+            <option value="All">All</option>
+            <option value="Completed">Completed</option>
+            <option value="Panding">Pending</option>
+        </select>
 
         <ul id="taskList"></ul>
     </div>
 
-    <script src="./js/modle.js">
-    </script>
+    <script defer type="module" src="./js/controller.js"></script>
+
 </body>
 
 </html>
